@@ -52,7 +52,19 @@ class StorageService:
     def get_artifacts(self, chapter_id: str) -> List[Dict]:
         with open(self.components_file, "r") as f:
             data = json.load(f)
-        return data.get(chapter_id, [])
+
+        # Try exact match first
+        if chapter_id in data:
+            return data[chapter_id]
+
+        # Fallback: Try matching without subtitle (backward compatibility)
+        # e.g., "Chapter 1: Introduction" -> "Chapter 1"
+        if ":" in chapter_id:
+            chapter_base = chapter_id.split(":")[0].strip()
+            if chapter_base in data:
+                return data[chapter_base]
+
+        return []
 
     def get_artifact_path(self, artifact_id: str) -> Optional[str]:
         filename = f"{artifact_id}.html"

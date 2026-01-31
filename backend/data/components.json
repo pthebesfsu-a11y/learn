@@ -153,5 +153,74 @@
       "type": "Visualization",
       "filename": "b004b003-bb27-4b94-a926-67f7a5cff484.html"
     }
+  ],
+  "Chapter 1: Living Things in": [
+    {
+      "id": "b4ab8ecf-3ff7-48e8-8070-f99db65212fd",
+      "title": "Animal-Plant Relationships Simulation",
+      "description": "An interactive simulation where users can explore different ecosystems. Users can add animals and plants, observe and manipulate their interactions, and see the effects on survival and growth of each species.",
+      "type": "Simulation",
+      "filename": "b4ab8ecf-3ff7-48e8-8070-f99db65212fd.html"
+    },
+    {
+      "id": "751c1634-cec6-43ea-9d31-73499d44d4df",
+      "title": "Symbiotic Relationships Game",
+      "description": "A strategic game where players match animals with their symbiotic partners. Players will arrange pairs to gain the benefits of mutualism, commensalism, and parasitism, aiming to optimize the survival and health of featured species.",
+      "type": "Game",
+      "filename": "751c1634-cec6-43ea-9d31-73499d44d4df.html"
+    },
+    {
+      "id": "1f232138-8a0f-4ea3-a406-8ce74811007f",
+      "title": "Resource Dependency Visualization",
+      "description": "An interactive visualization of a food web where users can trace the flow of energy and resources among animals, plants, and humans.",
+      "type": "Visualization",
+      "filename": "1f232138-8a0f-4ea3-a406-8ce74811007f.html"
+    }
+  ],
+  "Chapter 2: Life Cycle of": [
+    {
+      "id": "b95b2a31-ef5c-47c9-ad41-de26dafbdf1a",
+      "title": "Seed Growth Simulator",
+      "description": "This interactive simulation will allow students to virtually plant various types of seeds (e.g. tomato, apple, avocado) and modify conditions like sunlight, water, and soil type to observe their growth process. Students can speed up the time to see how seeds go through different growth stages, visualize root and shoot development, and learn about the role of each condition in plant growth.",
+      "type": "Simulation",
+      "filename": "b95b2a31-ef5c-47c9-ad41-de26dafbdf1a.html"
+    },
+    {
+      "id": "34e0d9ac-d95d-46f9-afbd-df6e361107d7",
+      "title": "Seed Identification VR Game",
+      "description": "Using a virtual reality setup, students can explore a digital greenhouse filled with different plants and seeds. They will identify and collect different types of seeds by exploring and interacting with plants. The game will incorporate mini-challenges to label seeds based on their properties like size, color, and shape, directly tied to the material textures in the VR world.",
+      "type": "Game",
+      "filename": "34e0d9ac-d95d-46f9-afbd-df6e361107d7.html"
+    },
+    {
+      "id": "4846ecac-3da0-4277-9577-f3ad41a0944c",
+      "title": "Dynamic Time-lapse Visualization",
+      "description": "This dynamic interactive visualization allows students to select a seed and watch a detailed time-lapse of its entire growth lifecycle, from germination to flowering and dying. It's enhanced with magnified views showcasing cellular processes and macroscopic changes in real time, helping students grasp the underlying biology.",
+      "type": "Visualization",
+      "filename": "4846ecac-3da0-4277-9577-f3ad41a0944c.html"
+    }
+  ],
+  "Chapter 3: Soil for Human": [
+    {
+      "id": "05212c22-c77d-4828-a099-ed282bd119de",
+      "title": "Soil Interactions in Human Life",
+      "description": "This simulation offers users the chance to explore different scenarios of soil usage in human life. Participants can select a plot of land and decide how to utilize the soil - for agriculture, construction, or waste disposal - and see the results of their choices.",
+      "type": "Interactive Simulation",
+      "filename": "05212c22-c77d-4828-a099-ed282bd119de.html"
+    },
+    {
+      "id": "96d0613e-e1fd-42ea-b7dc-a2438d7913f3",
+      "title": "Impact of Soil Pollution",
+      "description": "An engaging tool that visualizes the spread and consequences of soil pollution. Users input different pollutants and see how they affect soil layers, nearby water sources, and living organisms over time. The tool uses animations to illustrate chemical runoffs and soil absorption processes.",
+      "type": "Visualization Tool",
+      "filename": "96d0613e-e1fd-42ea-b7dc-a2438d7913f3.html"
+    },
+    {
+      "id": "d3af4825-4c7a-4915-a8e9-81f2c1466795",
+      "title": "Pollution Preventers RPG",
+      "description": "This is a role-playing game where students take on roles related to soil conservation. Each level presents a challenge related to waste disposal, agriculture, or urban development, requiring players to make decisions to minimize or prevent soil pollution.",
+      "type": "Game",
+      "filename": "d3af4825-4c7a-4915-a8e9-81f2c1466795.html"
+    }
   ]
 }

@@ -24,7 +24,7 @@ class AgentB:
         
         Focus on complex concepts that are hard to understand with text alone, such as:
         - Dynamic processes (e.g., Photosynthesis, Physics engines, Economic cycles)
-        - Spatial relationships (e.g., Anatomy, Astronomy, Geometry)
+        - Spatial relationships (e.g., Anatomy, Astronomy, Geometry, Solar System) - for these, suggest 3D visualizations
         - Cause-and-effect systems (e.g., Chemical reactions, Ecological balance)
         
         Do NOT suggest simple flashcards or multiple choice quizzes unless they are gamified or part of a larger simulation.

@@ -1,0 +1,28 @@
+# Generated files
+backend/data/artifacts/
+backend/data/textbook_cache/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Environment
+.env
+*.env.local
+
+# PDFs (user uploads)
+backend/data/*.pdf
+
+# Node
+node_modules/
+.next/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

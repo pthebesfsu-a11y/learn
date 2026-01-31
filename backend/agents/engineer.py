@@ -16,7 +16,7 @@ class AgentC:
         2. **Styling**: Use Tailwind CSS via CDN. Make it look modern, clean, and premium.
         3. **Interactivity**: The simulation must be fully functional. Users should be able to click, drag, toggle, or input data to see results.
         4. **Responsive**: Ensure it works well in an iframe container.
-        5. **No External Logic**: All logic must be in the vanilla JavaScript within the file. You can use simple libraries via CDN like Chart.js, Three.js, or p5.js if absolutely necessary for the specific visualization, but vanilla JS + DOM manipulation is preferred for compatibility.
+        5. **No External Logic**: All logic must be in the vanilla JavaScript within the file. For 3D spatial visualizations (solar system, anatomy, geometry, astronomy), use Three.js via CDN. For 2D visualizations, you can use Chart.js or p5.js if needed. Vanilla JS + DOM manipulation is preferred for simple 2D interactions.
         
         UI Specification:
         {ui_spec}

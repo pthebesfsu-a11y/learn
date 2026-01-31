@@ -15,7 +15,7 @@ export default function Home() {
         onSelectChapter={setSelectedChapterId}
       />
       <Workspace selectedChapterId={selectedChapterId} />
-      <ChatInterface />
+      <ChatInterface selectedChapterId={selectedChapterId} />
     </main>
   );
 }

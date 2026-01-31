@@ -50,7 +50,7 @@ graph TB
         API[FastAPI Server<br/>main.py]
 
         subgraph "Services"
-            RAG[RAG Service<br/>services/rag.py<br/>BM25 Search]
+            RAG[RAG Service<br/>services/rag.py<br/>Semantic Search<br/>(Chroma + OpenAI)]
             Storage[Storage Service<br/>services/storage.py<br/>File-based]
         end
 
@@ -131,8 +131,9 @@ sequenceDiagram
     RAG->>FS: Load PDF via PyPDFLoader
     RAG->>RAG: Split into 2000-char chunks<br/>with 200 overlap
     RAG->>RAG: Detect chapters via regex<br/>(Chapter/Unit/Section X)
-    RAG->>RAG: Build BM25 index
-    RAG->>FS: Cache chunks to memory
+    RAG->>RAG: Create OpenAI embeddings<br/>(text-embedding-3-small)
+    RAG->>RAG: Store vectors in Chroma DB
+    RAG->>FS: Persist to textbook_cache/
     RAG-->>API: Return chapters list
 
     Note over API: Process first 3 chapters only
@@ -194,10 +195,10 @@ sequenceDiagram
 
     alt Action: SearchTextbook
         D->>RAG: query(text, chapter_id)
-        RAG->>RAG: Tokenize query
-        RAG->>RAG: Filter chunks by chapter
-        RAG->>RAG: BM25 scoring
-        RAG-->>D: Top 4 relevant chunks
+        RAG->>RAG: Create query embedding
+        RAG->>RAG: Semantic similarity search<br/>(cosine distance in vector space)
+        RAG->>RAG: Filter by chapter metadata
+        RAG-->>D: Top 4 semantically similar chunks
         D->>GPT: Observation: [search results]
         GPT-->>D: Thought + Next action or Final Answer
     else Action: GetInteractiveWidgets
@@ -230,9 +231,10 @@ The system uses four agents that work in sequence:
 
 1. **RAG Service** (`services/rag.py`):
    - Processes PDFs using `PyPDFLoader` and `RecursiveCharacterTextSplitter`
-   - Detects chapters via regex matching "Chapter X", "Unit X", "Section X" patterns
-   - Uses BM25Okapi (pure Python, no C extensions) for semantic search
-   - Stores chunks in memory with chapter metadata
+   - Detects chapters via two-pass algorithm with regex matching "Chapter X", "Unit X", "Section X" patterns
+   - Uses **Chroma vector store** with **OpenAI embeddings** (text-embedding-3-small) for semantic search
+   - Stores vector embeddings in `./data/textbook_cache/` for fast retrieval
+   - Understands natural language queries, not just keyword matching
 
 2. **Architect Agent (AgentB)** (`agents/architect.py`):
    - Analyzes chapter content (limited to 15,000 chars per chapter for speed)
@@ -282,12 +284,45 @@ The system uses four agents that work in sequence:
 
 ## Key Implementation Details
 
-### Chapter Detection Heuristic
-In `rag.py`, chapters are detected by regex matching the first 50 characters of each chunk:
-```python
-if re.match(r"^(Chapter|Unit|Section)\s+\d+", content_start, re.IGNORECASE):
-```
-This means the system expects standard textbook formatting. Custom parsing may be needed for non-standard PDFs.
+### Chapter Detection Algorithm
+In `rag.py`, chapters are detected using a **two-pass algorithm**:
+
+**Pass 1: Chapter Discovery**
+- Examines first 5 lines of each chunk (not just 50 chars)
+- Uses regex: `r"^(Chapter|Unit|Section)\s+(\d+)[\s:]*(.*)$"` to capture full titles
+- Extracts chapter numbers for numeric sorting
+- Example: "Chapter 1: Introduction to Science" (not just "Chapter 1")
+
+**Pass 2: Chunk Assignment**
+- Assigns chunks to chapters based on document order
+- Chapters sorted numerically (1, 2, 3, 10 - not alphabetically)
+- "General" chapter for content before first chapter
+
+This ensures proper chapter organization with full titles and correct ordering. Standard textbook formatting expected.
+
+### Semantic Search Implementation
+The system uses **Chroma vector store** with **OpenAI embeddings** for intelligent content retrieval:
+
+**Why Semantic Search?**
+- Students ask questions in natural language, not exact textbook keywords
+- Example: "How do animals get energy?" should find content about digestion/metabolism
+- BM25 keyword matching would miss related concepts with different wording
+
+**Technical Details:**
+- **Embeddings Model**: `text-embedding-3-small` (1536 dimensions)
+- **Vector Store**: Chroma DB (persisted to `./data/textbook_cache/`)
+- **Cost**: ~$0.02 per 1M tokens (very affordable)
+- **Benefits**:
+  - Understands synonyms and paraphrasing
+  - Connects related concepts
+  - Better for educational Q&A
+  - Handles "vocabulary mismatch" between student questions and textbook language
+
+**Query Process:**
+1. Convert student question to embedding vector
+2. Compute cosine similarity with all chunk embeddings
+3. Filter by chapter metadata if specified
+4. Return top 4 most semantically similar chunks
 
 ### Security: Iframe Sandboxing
 All generated HTML artifacts are rendered in sandboxed iframes (in `Workspace.tsx`) to isolate potentially unsafe code from the main application.
